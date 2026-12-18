@@ -1,9 +1,10 @@
 import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import {sendCustomRequest} from '../../api/baseApiService.jsx'
+import {transformSearchFormData} from '../../transformers/searchTransformer.jsx'
 
 export const getSearchHystagramAsync = createAsyncThunk(
   "search/getSearchHystagram",
-  async (formData, thunkAPI) => {
+  async (formData) => {
     try {
       return await sendCustomRequest('/objectsearch/histograms',formData)
     } catch (error) {
@@ -14,7 +15,7 @@ export const getSearchHystagramAsync = createAsyncThunk(
 
 export const getSearchObjectsAsync = createAsyncThunk(
   "search/getSearchObjectsAsync",
-  async (formData, thunkAPI) => {
+  async (formData, ) => {
     try {
       return await sendCustomRequest('/objectsearch',transformSearchFormData(formData))
     } catch (error) {
