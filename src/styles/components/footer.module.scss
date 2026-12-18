@@ -1,50 +1,52 @@
 @use "../globalStyles.module.scss" as *;
 
 .footer {
+  background-color: $base-color-01;
+  margin-top: 118px;
+
+  .footer_content {
+    display: flex;
+    justify-content: space-between;
     background-color: $base-color-01;
-    margin-top: 118px;
+    align-items: center;
 
-    @media (max-width: 375px) {
-        margin-top: 70px;
-    }
 
-    .footer_content {
-        display: flex;
-        justify-content: space-between;
-        background-color: $base-color-01;
-        align-items: center;
+    .footer_contacts {
+      margin: 25px 25px 25px 0;
+      text-align: right;
 
-        .footer_logo {
 
-            img{
-                @media (max-width: 375px) {
-                    max-width: 111px ;
-                }
-            }
-            
+      p {
+        color: $base-color-03;
+
+        &:last-child {
+          margin-top: 20px;
+          font-size: 12px;
+          line-height: 14.5px;
         }
-
-        .footer_contacts {
-            margin: 25px 25px 25px 0px;
-            text-align: right;
-            
-
-            p {
-                color: $base-color-03;
-
-                &:last-child {
-                    margin-top: 20px;
-                    font-size: 12px;
-                    line-height: 14.5px;
-                }
-            }
-
-            @media (max-width: 375px) {
-                margin: 25px 5px 25px 0px;
-            }
-
-        }
+      }
     }
+  }
 }
+
+// =============== МОБИЛЬНЫЙ АДАПТИВ ========================
+@media (max-width: 375px) {
+  .footer {
+    margin-top: 70px;
+  }
+
+  .footer_contacts {
+    margin: 25px 5px 25px 0;
+  }
+
+  .footer_logo {
+    img {
+      max-width: 111px;
+    }
+  }
+
+
+}
+
 
 

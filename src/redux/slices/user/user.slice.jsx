@@ -1,66 +1,117 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { getTokenAsync, getUserInfoAsync } from "./user.actions";
+import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
+import {authApi} from '../../api/authApi.jsx'
+import {userApi} from '../../api/userApi.jsx'
+import {removeToken, saveToken} from '../../utils/tokenHelpers.jsx'
+
+export const loginUser = createAsyncThunk(
+  'user/loginUser',
+  async (credentials, thunkAPI) => {
+    try {
+      return await authApi.login(credentials)
+    } catch (error) {
+      return thunkAPI.rejectWithValue({
+        status: error.status,
+        type: error.type,
+        serverMessage: error.serverMessage,
+        data: error.data
+      });
+    }
+  }
+)
+
+export const getAccountInfo = createAsyncThunk(
+  'user/getInfo',
+  async (_,thunkAPI) => {
+    try {
+      return await userApi.getAccountInfo()
+    } catch (error) {
+      return thunkAPI.rejectWithValue({status: error.status,
+        type: error.type,
+        serverMessage: error.serverMessage,
+        data: error.data}
+      );
+    }
+  }
+)
+
 
 export const userSlice = createSlice({
-    name: "LogIn",
-    initialState: {
-        isLoading: false,
-        userIsOnline: false,
-        userInfo: [],
-        userSearchParams: [],
-        formSubmitClicked: false,
-        error: null,
-    },
-    reducers: {
-        checkToken: (state) => {
-            const tokenData = JSON.parse(localStorage.getItem("token"));
-            if (tokenData) {
-                const currentDate = new Date();
-                const tokenDate = new Date(tokenData.expire);
-                if ( tokenDate > currentDate) {
-                    state.userIsOnline = true;
-                    return
-                } else {
-                    state.userIsOnline = false;
-                    return;
-                }
-            }
-        },
-
-        logOut: (state) => {
-            localStorage.removeItem("token");
-            state.userIsOnline = false;
-        },
-    },
-        extraReducers: (builder) => {
-        builder
-
-        .addCase(getTokenAsync.pending, (state) => {
-                state.formSubmitClicked = true;
-        })
-
-        .addCase(getTokenAsync.fulfilled, (state, action) => {
-            if (action.payload.errorCode && action.payload.message) {
-                state.formSubmitClicked = false;
-                return;
-            } else {
-                state.userIsOnline = true;
-                state.formSubmitClicked = false;
-                localStorage.setItem("token", JSON.stringify(action.payload));
-            }
-      })
-      .addCase(getTokenAsync.rejected, (state) => {
-        state.error = true;
-      })
-
-      .addCase(getUserInfoAsync.pending, (state) => {
-        state.isLoading = true;
-      })
-      .addCase(getUserInfoAsync.fulfilled, (state, action) => {
-        state.isLoading = false;
-        state.userInfo = action.payload;
-      });
+  name: "user",
+  initialState: {
+    isLoading: false,
+    userIsAuthenticated: false,
+    accountLimits: null,
+    formSubmitClicked: false,
+    errors: {
+      auth: null,
+      accountInfo: null
+    }
   },
+  reducers: {
+    clearUserError: (state, action) => {
+      const errorKey = action.payload
+      if (state.errors[errorKey] !== undefined) {
+        state.errors[errorKey] = null
+      }
+    },
+    setAuthenticated: (state, action) => {
+      state.userIsAuthenticated = action.payload
+    },
+    logOut: (state) => {
+      removeToken()
+      state.userIsAuthenticated = false;
+      state.accountLimits = null
+      state.errors.auth = null
+      state.errors.accountInfo = null
+    }
+  },
+  extraReducers: (builder) => {
+    builder
+      // ===========
+      // АВТОРИЗАЦИЯ -  КЕЙСЫ
+      // ===========
+      .addCase(loginUser.pending, (state) => {
+        state.formSubmitClicked = true;
+        state.errors.auth = null
+      })
+
+      .addCase(loginUser.fulfilled, (state, action) => {
+        state.userIsAuthenticated = true;
+        state.formSubmitClicked = false;
+        saveToken(action.payload)
+
+      })
+      .addCase(loginUser.rejected, (state, action) => {
+        state.userIsAuthenticated = false;
+        state.formSubmitClicked = false
+        state.errors.auth = action.payload
+      })
+
+
+      // ===========
+      // КЕЙСЫ ПОЛУЧЕНИЯ ДАННЫХ ПРОФИЛЯ
+      // ===========
+      .addCase(getAccountInfo.pending, (state) => {
+        state.isLoading = true;
+        state.errors.accountInfo = null
+      })
+      .addCase(getAccountInfo.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.accountLimits = action.payload;
+      })
+      .addCase(getAccountInfo.rejected, (state, action) => {
+        state.isLoading = false
+        state.accountLimits = null
+        state.errors.accountInfo = action.payload
+      })
+  }
 });
 
-export const { actions, reducer } = userSlice;
+export const {
+  clearUserError,
+  setAuthenticated,
+  logOut
+} = userSlice.actions
+
+
+export default userSlice.reducer

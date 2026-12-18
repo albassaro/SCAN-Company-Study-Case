@@ -1,18 +1,16 @@
 import React from "react";
+import {useSelector} from "react-redux";
+import {useNavigate} from "react-router";
 
 import SliderHomePage from "../components/Swiper_home";
-import { useNavigate} from "react-router";
-import { useSelector } from "react-redux";
 
 import global from "../styles/globalStyles.module.scss";
 import home from "../styles/pages/home.module.scss";
 
 
-
-
 function Home() {
 
-  const {userIsOnline} = useSelector(state => state.userLogIn);
+  const {userIsAuthenticated} = useSelector(state => state.user);
   const navigate = useNavigate();
 
   return (
@@ -23,11 +21,18 @@ function Home() {
           <p>
             Комплексный анализ публикаций, получение данных в формате PDF на
             электронную почту.
-          </p> 
-          <button onClick={()=> navigate(userIsOnline ? "/search": "/autorization")} className={home.request_button}>Запросить данные</button>
+          </p>
+          <button
+            onClick={() => navigate(userIsAuthenticated ? "/search" : "/authorization")}
+            className={home.request_button}
+          >Запросить данные
+          </button>
         </div>
         <div className={home.searchservice_image}>
-          <img src="./assets/images/Home-firstImage.png" alt="search image" />
+          <img
+            src="./assets/images/Home-firstImage.png"
+            alt="search image"
+          />
         </div>
       </div>
 
@@ -35,47 +40,55 @@ function Home() {
         <h2>Почему именно мы</h2>
         <SliderHomePage />
       </div>
-      
+
 
       <div className={home.secondimage}>
-        <img src="./assets/images/Home-secondImage.svg" alt="person-img" />
+        <img
+          src="./assets/images/Home-secondImage.svg"
+          alt="person-img"
+        />
       </div>
 
       <div className={home.tarifs}>
         <h2>наши тарифы</h2>
         <div className={home.tarifs_cards}>
-          <div className={
-            userIsOnline
-            ? `${home.tarifs_item}  ${home.tarifs_item_yellow}`
-            : home.tarifs_item }>
-              
+          <div
+            className={
+              userIsAuthenticated
+                ? `${home.tarifs_item}  ${home.tarifs_item_yellow}`
+                : home.tarifs_item}
+          >
+
             <div className={home.tarifs_header}>
               <div className={home.header_text}>
                 <h3>Beginner</h3>
                 <p>Для небольшого исследования</p>
               </div>
               <div className={home.header_img}>
-                <img src="./assets/icons/Tariffs-bulb-icon.svg" alt="bulb-img" />
+                <img
+                  src="./assets/icons/Tariffs-bulb-icon.svg"
+                  alt="bulb-img"
+                />
               </div>
             </div>
             <div className={home.tarifs_info}>
-              {userIsOnline
+              {userIsAuthenticated
                 ? <div className={home.tarifs_current}>
-                    <p>Текущий тариф</p>
-                  </div>
-                : "" }
+                  <p>Текущий тариф</p>
+                </div>
+                : ""}
               <div className={home.tarifs_price}>
                 <h3>799 ₽ <span>1 200 ₽</span></h3>
                 <p>или 150 ₽/мес. при рассрочке на 24 мес.</p>
               </div>
               <div className={home.tarifs_conditions}>
-                  <li>В тариф входит:</li>
-                  <li>Безлимитная история запросов</li>
-                  <li>Безопасная сделка</li>
-                  <li>Поддержка 24/7</li>
+                <li>В тариф входит:</li>
+                <li>Безлимитная история запросов</li>
+                <li>Безопасная сделка</li>
+                <li>Поддержка 24/7</li>
               </div>
-              <div className={userIsOnline ? home.tarifs_button: `${home.tarifs_button} ${home.tarifs_button__blue}`}>
-                <button>{userIsOnline ?'Перейти в личный кабинет':'Подробнее'}</button>
+              <div className={userIsAuthenticated ? home.tarifs_button : `${home.tarifs_button} ${home.tarifs_button__blue}`}>
+                <button>{userIsAuthenticated ? 'Перейти в личный кабинет' : 'Подробнее'}</button>
               </div>
             </div>
           </div>
@@ -86,7 +99,10 @@ function Home() {
                 <p>Для HR и фрилансеров</p>
               </div>
               <div className={home.header_img}>
-                <img src="./assets/icons/Tariffs-target-icon.svg" alt="target-img" />
+                <img
+                  src="./assets/icons/Tariffs-target-icon.svg"
+                  alt="target-img"
+                />
               </div>
             </div>
             <div className={home.tarifs_info}>
@@ -112,7 +128,10 @@ function Home() {
                 <p>Для корпоративных клиентов</p>
               </div>
               <div className={home.header_img}>
-                <img src="./assets/icons/Tariffs-notebook-icon.svg" alt="notebook-img" />
+                <img
+                  src="./assets/icons/Tariffs-notebook-icon.svg"
+                  alt="notebook-img"
+                />
               </div>
             </div>
             <div className={home.tarifs_info}>

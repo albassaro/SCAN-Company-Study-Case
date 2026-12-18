@@ -7,7 +7,10 @@ function Footer() {
     <footer className={f.footer}>
       <div className={`${global.wrapper} ${f.footer_content}`}>
         <div className={f.footer_logo}>
-          <img src="../assets/logo/logo-footer.png" alt="" />
+          <img
+            src="public/assets/logo/logo-footer.png"
+            alt=""
+          />
         </div>
         <div className={f.footer_contacts}>
           <p>г. Москва, Цветной б-р, 40</p>

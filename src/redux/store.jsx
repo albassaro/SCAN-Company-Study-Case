@@ -1,17 +1,13 @@
-import { combineReducers, configureStore } from "@reduxjs/toolkit";
-import { reducer as userSlice } from "./slices/user/user.slice";
-import {reducer as searchSlice } from "./slices/search/search.slice";
-
-
-
-const reducersArray = combineReducers({
-    userLogIn: userSlice,
-    search: searchSlice,
-})
+import {configureStore} from "@reduxjs/toolkit";
+import searchReducer from "./slices/search/search.slice";
+import userReducer from "./slices/user/user.slice";
 
 
 export const store = configureStore({
-    reducer: reducersArray
+  reducer: {
+    user: userReducer,
+    search: searchReducer
+  }
 });
 
 

@@ -1,9 +1,8 @@
-import { Outlet } from "react-router";
-
-import Header from "./Header";
-import Footer from "./Footer";
+import {Outlet} from "react-router";
 
 import global from "../styles/globalStyles.module.scss";
+import Footer from "./Footer";
+import Header from "./Header";
 
 
 function Layout() {
