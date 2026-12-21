@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+
+# Obsidian & Excalidraw (локальные настройки и библиотеки)
+docs/diagrams/.obsidian/
+docs/diagrams/Excalidraw/
