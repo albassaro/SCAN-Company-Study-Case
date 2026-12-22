@@ -27,7 +27,7 @@ tags: [excalidraw]
 
 ## Text Elements
 ## Element Links
-JmhKNp8o: [[auth initiation#App.jsx]]
+JmhKNp8o: [[auth initiation.excalidraw#App.jsx]]
 
 %%
 ## Drawing
