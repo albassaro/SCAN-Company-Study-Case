@@ -1,0 +1,53 @@
+---
+
+excalidraw-plugin: parsed
+tags: [excalidraw]
+
+---
+==⚠  Switch to EXCALIDRAW VIEW in the MORE OPTIONS menu of this document. ⚠== You can decompress Drawing data with the command palette: 'Decompress current Excalidraw file'. For more info check in plugin settings under 'Saving'
+# App.jsx
+
+```jsx
+// Проверка токена. 
+// Читает localStorage, проверяет срок действия токена и обновляет Redux.
+  useEffect(() => {
+    dispatch(setAuthenticated(isTokenValid()))
+  }, [dispatch]);
+
+  // Получение информации аккаунта.
+  // Если Redux сообщает, что пользователь авторизован, отправляет запрос за данными аккаунта
+  useEffect(() => {
+    if (isAuthenticated) {
+      dispatch(getAccountInfo())
+    }
+  }, [isAuthenticated, dispatch])
+```
+
+# Excalidraw Data
+
+## Text Elements
+## Element Links
+JmhKNp8o: [[auth-L1-01-context#App.jsx]]
+
+%%
+## Drawing
+```compressed-json
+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
+```
+%%
